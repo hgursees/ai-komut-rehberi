@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Yapay Zeka Komut Rehberi | ChatGPT & Gemini</title>
+  <meta name="description" content="ChatGPT, Genel Yapay Zeka ve Gemini & Google Flow için tek tıkla kopyalanabilir komut rehberi." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AI Komutlar" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='54' fill='%2310b981'>/</text></svg>" />
+  <style>
+    :root {
+      --bg: #090d16;
+      --bg-elevated: #111827;
+      --bg-card: #131c2e;
+      --bg-card-hover: #182338;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #64748b;
+
+      --gpt-primary: #10b981;
+      --gpt-soft: rgba(16, 185, 129, 0.14);
+      --gpt-border: rgba(16, 185, 129, 0.35);
+
+      --gem-primary: #60a5fa;
+      --gem-accent: #818cf8;
+      --gem-soft: rgba(96, 165, 250, 0.14);
+      --gem-border: rgba(96, 165, 250, 0.35);
+
+      --active-primary: var(--gpt-primary);
+      --active-soft: var(--gpt-soft);
+      --active-border: var(--gpt-border);
+
+      --danger: #f87171;
+      --gold: #fbbf24;
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f4f7fb;
+      --bg-elevated: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-hover: #f8fafc;
+      --border: rgba(15, 23, 42, 0.10);
+      --border-strong: rgba(15, 23, 42, 0.20);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --gpt-primary: #059669;
+      --gpt-soft: rgba(5, 150, 105, 0.10);
+      --gpt-border: rgba(5, 150, 105, 0.30);
+      --gem-primary: #2563eb;
+      --gem-accent: #4f46e5;
+      --gem-soft: rgba(37, 99, 235, 0.10);
+      --gem-border: rgba(37, 99, 235, 0.30);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    body[data-platform="gemini"] {
+      --active-primary: var(--gem-primary);
+      --active-soft: var(--gem-soft);
+      --active-border: var(--gem-border);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 110px;
+      background-image:
+        radial-gradient(900px 420px at 12% -10%, var(--active-soft), transparent 60%),
+        radial-gradient(700px 380px at 90% -5%, rgba(129, 140, 248, 0.08), transparent 60%);
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--active-soft);
+      border: 1px solid var(--active-border);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--active-primary);
+      transition: all 0.25s ease;
+    }
+
+    .brand-text h1 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      font-variant: small-caps;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--active-primary);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-icon {
+      padding: 8px 10px;
+    }
+
+    /* Hero & Main Switcher */
+    .hero {
+      padding: 26px 0 18px;
+    }
+
+    .platform-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .platform-tab {
+      position: relative;
+      text-align: left;
+      padding: 16px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .platform-tab:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-hover);
+    }
+
+    .platform-tab.active[data-target="chatgpt"] {
+      border-color: var(--gpt-primary);
+      background: linear-gradient(135deg, var(--gpt-soft), var(--bg-card));
+      box-shadow: 0 0 0 1px var(--gpt-border), var(--shadow);
+    }
+
+    .platform-tab.active[data-target="gemini"] {
+      border-color: var(--gem-primary);
+      background: linear-gradient(135deg, var(--gem-soft), var(--bg-card));
+      box-shadow: 0 0 0 1px var(--gem-border), var(--shadow);
+    }
+
+    .tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-gpt { background: var(--gpt-primary); box-shadow: 0 0 10px var(--gpt-primary); }
+    .dot-gem { background: var(--gem-primary); box-shadow: 0 0 10px var(--gem-primary); }
+
+    .badge-count {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      color: var(--text);
+    }
+
+    .tab-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Info Banner (Gemini usage guide) */
+    .guide-banner {
+      display: none;
+      margin-bottom: 18px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--gem-border);
+      background: var(--gem-soft);
+      font-size: 0.86rem;
+    }
+
+    .guide-banner.visible { display: block; }
+
+    .guide-banner summary {
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--gem-primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .guide-banner p, .guide-banner ul {
+      margin-top: 8px;
+      color: var(--text);
+    }
+
+    .guide-banner ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .guide-banner code {
+      font-family: var(--font-mono);
+      color: var(--gem-primary);
+      font-weight: 700;
+    }
+
+    /* Search & Filter Bar */
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 42px 12px 42px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box input:focus {
+      border-color: var(--active-primary);
+      box-shadow: 0 0 0 3px var(--active-soft);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+
+    .clear-search.show { display: block; }
+
+    .fav-toggle.active {
+      background: rgba(251, 191, 36, 0.16);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: var(--gold);
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
+    }
+
+    .chip {
+      white-space: nowrap;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .chip.active {
+      background: var(--active-primary);
+      border-color: var(--active-primary);
+      color: #ffffff;
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    /* Category Section & Cards */
+    .category-group {
+      margin-bottom: 28px;
+    }
+
+    .category-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .category-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .category-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.18s ease;
+    }
+
+    .card:hover {
+      border-color: var(--active-border);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cmd-pill {
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--active-primary);
+      background: var(--active-soft);
+      border: 1px solid var(--active-border);
+      padding: 5px 10px;
+      border-radius: 9px;
+      word-break: break-word;
+      cursor: pointer;
+    }
+
+    .fav-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-size: 1.15rem;
+      cursor: pointer;
+      padding: 2px 4px;
+      line-height: 1;
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+
+    .fav-btn:hover { transform: scale(1.15); }
+    .fav-btn.is-fav { color: var(--gold); }
+
+    .card-desc {
+      font-size: 0.89rem;
+      color: var(--text);
+      line-height: 1.48;
+      flex: 1;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .card-btn {
+      flex: 1;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .card-btn:hover {
+      border-color: var(--active-border);
+      color: var(--active-primary);
+    }
+
+    .card-btn.copied {
+      background: var(--active-primary);
+      border-color: var(--active-primary);
+      color: #ffffff;
+    }
+
+    .card-btn.in-builder {
+      background: var(--active-soft);
+      border-color: var(--active-primary);
+      color: var(--active-primary);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 54px 20px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+
+    /* Prompt Combiner Dock */
+    .builder-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg-elevated) 95%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--active-border);
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+      transform: translateY(110%);
+      transition: transform 0.25s ease;
+    }
+
+    .builder-dock.open { transform: translateY(0); }
+
+    .builder-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .builder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .builder-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .builder-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: var(--active-soft);
+      color: var(--active-primary);
+      border: 1px solid var(--active-border);
+    }
+
+    .builder-tag button {
+      border: none;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .builder-bottom {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .builder-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .builder-input:focus { border-color: var(--active-primary); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      right: 16px;
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--active-primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(-10px);
+      pointer-events: none;
+      transition: all 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 20px 0 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 640px) {
+      .platform-tabs { grid-template-columns: 1fr; }
+      .topbar { padding: 10px 0; }
+      .brand-text h1 { font-size: 0.98rem; }
+      .btn span.hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body data-platform="chatgpt">
+
+  <header>
+    <div class="container topbar">
+      <div class="brand">
+        <div class="brand-icon">/</div>
+        <div class="brand-text">
+          <h1>Yapay Zeka Komut Rehberi</h1>
+          <div class="brand-sub">designed by hgurses</div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn" id="copyLinkBtn" title="Sayfa linkini kopyala">
+          🔗 <span class="hide-sm">Linki Kopyala</span>
+        </button>
+        <button class="btn btn-icon" id="themeBtn" title="Tema değiştir">☀️</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="platform-tabs" role="tablist">
+        <button class="platform-tab active" data-target="chatgpt" role="tab" aria-selected="true">
+          <div class="tab-head">
+            <span class="tab-title"><span class="dot dot-gpt"></span> ChatGPT &amp; Genel Komutlar</span>
+            <span class="badge-count" id="countChatgpt">0</span>
+          </div>
+          <span class="tab-desc">Yazma, Para, Kariyer, Öğrenme, Ev &amp; Sağlık, Sosyal Medya, İletişim, İleri Seviye &amp; Strateji</span>
+        </button>
+
+        <button class="platform-tab" data-target="gemini" role="tab" aria-selected="false">
+          <div class="tab-head">
+            <span class="tab-title"><span class="dot dot-gem"></span> Gemini &amp; Google Flow Video Kodları</span>
+            <span class="badge-count" id="countGemini">0</span>
+          </div>
+          <span class="tab-desc">Ürün Tanıtımı, Sinematik Kamera, Viral Efektler, Reklam ve Fotoğraftan Videoya</span>
+        </button>
+      </div>
+
+      <details class="guide-banner" id="geminiGuide">
+        <summary>💡 Bu Video Komutları Nasıl Kullanılır? <span>▾</span></summary>
+        <p>Gemini veya Google Flow'a fotoğrafını ya da ürün görselini yükle. Ardından kullanmak istediğin komutun açıklamasına uygun bir video isteği yaz:</p>
+        <ul>
+          <li><code>/reveal</code> : Ürün fotoğrafınla sinematik tanıtım oluştur.</li>
+          <li><code>/teardown</code> : Ürünün parçalarına ayrıldığı video oluştur.</li>
+          <li><code>/360showcase</code> : Ürünü her açıdan göster.</li>
+          <li><code>/cinematicloop</code> : Sürekli tekrar eden kusursuz döngü oluştur.</li>
+        </ul>
+        <p>İlk sonuçtan sonra <em>"Aynısı ama daha geniş"</em>, <em>"Arka planı değiştir"</em> veya <em>"Üç farklı versiyon yap"</em> diyerek devam edebilirsin.</p>
+      </details>
+
+      <div class="controls">
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Komut veya açıklama ara... (örn: /cvfix, özet, video, bütçe)" autocomplete="off" />
+            <button class="clear-search" id="clearSearch" aria-label="Aramayı temizle">✕</button>
+          </div>
+          <button class="btn fav-toggle" id="favFilterBtn">⭐ Favoriler (<span id="favCount">0</span>)</button>
+        </div>
+
+        <div class="chips" id="categoryChips"></div>
+      </div>
+
+      <div class="stats-bar">
+        <span id="resultSummary">Yükleniyor...</span>
+        <span>Kopyalamak için koda veya butona dokun</span>
+      </div>
+    </section>
+
+    <section id="commandsContainer"></section>
+
+    <footer>
+      Tekrarlanan komutlar temizlenmiştir • Toplam <strong id="totalAllCount">0</strong> benzersiz komut • designed by hgurses
+    </footer>
+  </main>
+
+  <!-- Prompt Combiner Bar -->
+  <div class="builder-dock" id="builderDock">
+    <div class="builder-inner">
+      <div class="builder-top">
+        <div class="builder-tags" id="builderTags"></div>
+        <button class="btn" id="clearBuilderBtn">Temizle</button>
+      </div>
+      <div class="builder-bottom">
+        <input type="text" class="builder-input" id="builderTopic" placeholder="İsteğe bağlı konu / metin ekle (örn: Yeni ürün lansmanı için)..." />
+        <button class="btn btn-primary" id="copyBuilderBtn">📋 Birleştirilmiş Komutu Kopyala</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Kopyalandı!</div>
+
+  <script>
+    // =========================================================================
+    // KOMUT VERİ TABANI (Yeni komut eklemek için sadece ilgili kategoriye satır ekle)
+    // =========================================================================
+    const DATA = {
+      chatgpt: [
+        {
+          id: "yaz-ve-yanitla",
+          title: "1. Yaz ve Yanıtla",
+          subtitle: "Yazmayı bırak. Gerisini o halletsin.",
+          items: [
+            { cmd: "/myvoice", desc: "3 örnekten senin üslubunu yakalar" },
+            { cmd: "/answer", desc: "Her mesaja uygun bir yanıt yazar" },
+            { cmd: "/opener", desc: "Yanıt alma ihtimali yüksek bir ilk mesaj yazar" },
+            { cmd: "/decline", desc: "Suçluluk hissetmeden kibarca hayır demeni sağlar" },
+            { cmd: "/escalate", desc: "Talebi net olan bir şikâyet metni yazar" },
+            { cmd: "/lowerprice", desc: "Daha iyi fiyat istemen için bir metin yazar" },
+            { cmd: "/moneyback", desc: "İkna edici bir iade talebi yazar" },
+            { cmd: "/unsubscribe", desc: "Abonelik iptali için tek bir mesaj hazırlar" },
+            { cmd: "/redline", desc: "İmzadan önce riskli maddeleri işaretler" },
+            { cmd: "/billbreak", desc: "Faturandaki her kalemi açıklar" },
+            { cmd: "/makeitright", desc: "Telafi önerisi içeren bir özür yazar" }
+          ]
+        },
+        {
+          id: "para",
+          title: "2. Para ve Finans",
+          subtitle: "Daha çok biriktir. Daha akıllıca harca.",
+          items: [
+            { cmd: "/leaks", desc: "Paranın nereye gittiğini bulur" },
+            { cmd: "/spendplan", desc: "Gelir ve giderlerine göre bütçe oluşturur" },
+            { cmd: "/skillcash", desc: "Becerilerine uygun ek işler önerir" },
+            { cmd: "/raiseproof", desc: "Zam talebini gerekçelendirir" },
+            { cmd: "/dealcheck", desc: "Fiyatın makul olup olmadığını değerlendirir" },
+            { cmd: "/cutlist", desc: "Bugün iptal edebileceklerini listeler" },
+            { cmd: "/ratecard", desc: "Serbest işlerin için profesyonel fiyat belirler" },
+            { cmd: "/targetsave", desc: "Bir hedef tarihe göre tasarruf planı hazırlar" },
+            { cmd: "/debtexit", desc: "Borçlarını hızla kapatmak için sıralar" },
+            { cmd: "/billnow", desc: "Sade ve profesyonel bir fatura hazırlar" },
+            { cmd: "/taxfolder", desc: "Vergi dönemi için gerekenleri listeler" }
+          ]
+        },
+        {
+          id: "kariyer",
+          title: "3. Kariyer",
+          subtitle: "Mülakata çağrıl. İş teklifini al.",
+          items: [
+            { cmd: "/cvfix", desc: "CV'ni açık sözlülükle inceler ve yeniden yazar" },
+            { cmd: "/tailor", desc: "CV'ni belirli bir iş ilanına uyarlar" },
+            { cmd: "/interviewer", desc: "Mülakat sorularını tek tek sorar" },
+            { cmd: "/askfor", desc: "Ne kadar maaş istemen gerektiğini söyler" },
+            { cmd: "/letter", desc: "Doğal bir dille ön yazı hazırlar" },
+            { cmd: "/linkedin", desc: "Profilini işe alım uzmanları için yeniler" },
+            { cmd: "/thankyou", desc: "Mülakat sonrası takip mesajı yazar" },
+            { cmd: "/promoteme", desc: "Terfi talebini gerekçelendirir" },
+            { cmd: "/warmintro", desc: "Hayranlık duyduğun kişiye bir mesaj yazar" },
+            { cmd: "/day90", desc: "Yeni görevindeki ilk 90 günü planlar" },
+            { cmd: "/exit", desc: "Saygılı bir istifa mektubu yazar" }
+          ]
+        },
+        {
+          id: "ogrenme",
+          title: "4. Öğrenme",
+          subtitle: "Günler içinde öğrenmeye başla.",
+          items: [
+            { cmd: "/sevendays", desc: "Bir beceri için 7 günlük öğrenme planı çıkarır" },
+            { cmd: "/quizme", desc: "Konuyu anlatır ve öğrendiklerini sınar" },
+            { cmd: "/summarybook", desc: "Bir kitaptan çıkarılacak temel dersleri özetler" },
+            { cmd: "/onepager", desc: "Önemli noktaları tek sayfada toplar" },
+            { cmd: "/speakpractice", desc: "Dilediğin dilde konuşma pratiği yaptırır" },
+            { cmd: "/testplan", desc: "Örnek sorularla sınava hazırlık planı yapar" },
+            { cmd: "/memoryhook", desc: "Bilgiyi akılda tutmak için teknikler önerir" },
+            { cmd: "/likeinfive", desc: "Zor konuları basit kelimelerle açıklar" },
+            { cmd: "/topicmap", desc: "Konuyu görsel bir haritaya dönüştürür" },
+            { cmd: "/videosum", desc: "Video dökümünden düzenli notlar çıkarır" },
+            { cmd: "/findlevel", desc: "Seviyeni ölçer ve anlatımı sana uyarlar" }
+          ]
+        },
+        {
+          id: "ev-ve-saglik",
+          title: "5. Ev ve Sağlık",
+          subtitle: "Ücretsiz bir kişisel asistan.",
+          items: [
+            { cmd: "/pantry", desc: "Dolabındaki malzemelerle tarif önerir" },
+            { cmd: "/weekmeals", desc: "Haftalık menü ve alışveriş listesi hazırlar" },
+            { cmd: "/itinerary", desc: "Gün gün ayrıntılı bir seyahat planı hazırlar" },
+            { cmd: "/homegym", desc: "Evde ekipmansız egzersiz planı hazırlar" },
+            { cmd: "/giftfinder", desc: "Karşındaki kişinin zevkine göre hediye önerir" },
+            { cmd: "/cleanout", desc: "Evdeki fazlalıkları oda oda ayıklamana yardım eder" },
+            { cmd: "/morning", desc: "Sürdürebileceğin bir sabah rutini önerir" },
+            { cmd: "/thirtydays", desc: "30 günde alışkanlık edinmene yardım eder" },
+            { cmd: "/packlist", desc: "Yolculuk için valiz listesi hazırlar" },
+            { cmd: "/windown", desc: "Daha iyi uyku için akşam rutini önerir" },
+            { cmd: "/hostparty", desc: "Etkinliğini baştan sona planlar" }
+          ]
+        },
+        {
+          id: "sosyal-medya",
+          title: "6. Sosyal Medya",
+          subtitle: "10 kişilik ekip gibi içerik üret.",
+          items: [
+            { cmd: "/prepost", desc: "Gönderini paylaşmadan önce puanlar" },
+            { cmd: "/remix", desc: "Bir gönderiyi 10 farklı içeriğe dönüştürür" },
+            { cmd: "/slides", desc: "Karusel metnini slayt slayt yazar" },
+            { cmd: "/trendjack", desc: "Bir trendi kendi tarzına uyarlamana yardım eder" },
+            { cmd: "/threadwriter", desc: "Okumaya devam ettiren bir gönderi dizisi yazar" },
+            { cmd: "/profilebio", desc: "Takip etmeye teşvik eden bir biyografi yazar" },
+            { cmd: "/titlefix", desc: "Tıklatan kapak yazıları önerir" },
+            { cmd: "/replyfans", desc: "Yorumlara senin üslubunla yanıt yazar" },
+            { cmd: "/storyarc", desc: "İzleyiciyi ekranda tutan hikâyeler kurgular" },
+            { cmd: "/brandpitch", desc: "Markaya göndereceğin iş birliği teklifini yazar" },
+            { cmd: "/tagset", desc: "Nişine uygun hashtag'ler önerir" }
+          ]
+        },
+        {
+          id: "iletisim",
+          title: "7. İletişim",
+          subtitle: "Her durumda doğru sözü bul.",
+          items: [
+            { cmd: "/readbetween", desc: "Mesajın altında yatan anlamı yorumlar" },
+            { cmd: "/sendback", desc: "Mesaja ne yazabileceğini önerir" },
+            { cmd: "/calmfight", desc: "Duruşunu koruyarak tartışmayı bitirmene yardım eder" },
+            { cmd: "/limit", desc: "Kibarca sınır koymana yardım eder" },
+            { cmd: "/kindtruth", desc: "Zor geri bildirimleri incelikle ifade eder" },
+            { cmd: "/toast", desc: "Her duruma uygun bir konuşma hazırlar" },
+            { cmd: "/bdaynote", desc: "Kişiye özel doğum günü mesajı yazar" },
+            { cmd: "/icebreaker", desc: "İlk buluşma için sohbet konuları önerir" },
+            { cmd: "/tonetranslate", desc: "Senin üslubunu koruyarak doğal çeviri yapar" },
+            { cmd: "/connect", desc: "İki kişiyi tanıştırmak için uygun bir mesaj yazar" },
+            { cmd: "/sympathy", desc: "Zor günlerde doğru kelimeleri bulmana yardım eder" }
+          ]
+        },
+        {
+          id: "ileri-seviye",
+          title: "8. İleri Seviye",
+          subtitle: "Çoğu kişinin atladığı güçlü komutlar.",
+          items: [
+            { cmd: "/panel", desc: "5 farklı uzman bakış açısıyla öneri verir" },
+            { cmd: "/crowdtest", desc: "İnsanların nasıl tepki vereceğini tahmin eder" },
+            { cmd: "/autotask", desc: "Hedefi görevlere böler ve görevleri yerine getirir" },
+            { cmd: "/relay", desc: "Tek seferde araştırır, planlar ve yazar" },
+            { cmd: "/asexpert", desc: "Üst düzey bir uzman gibi yanıt verir" },
+            { cmd: "/rate", desc: "10 üzerinden puanlar ve iyileştirmeler önerir" },
+            { cmd: "/usememory", desc: "Senin hakkında bildiklerinden yararlanır" },
+            { cmd: "/deeper", desc: "Konuyu 10 katman derinlemesine inceler" },
+            { cmd: "/straight", desc: "Kısa ve doğrudan yanıtlar verir" },
+            { cmd: "/prefinal", desc: "Göndermeden önce son bir kontrol yapar" },
+            { cmd: "/fullstack", desc: "Uzman bakış açılarını tek yanıtta birleştirir" }
+          ]
+        },
+        {
+          id: "bonus-birlestir",
+          title: "Bonus: Komut Kombinasyonları",
+          subtitle: "Tek mesajda 3 komutu birlikte kullan.",
+          items: [
+            { cmd: "/myvoice + /answer + /straight", desc: "Gelen mesajlara hızla, senin üslubunla yanıt yazar" },
+            { cmd: "/cvfix + /tailor + /letter", desc: "Dakikalar içinde eksiksiz bir iş başvurusu hazırlar" },
+            { cmd: "/panel + /crowdtest + /prefinal", desc: "Uygulamaya geçmeden önce planını farklı açılardan sınar" }
+          ]
+        },
+        {
+          id: "zaman-ozet",
+          title: "Zaman Kazandıranlar ve Özetleyiciler",
+          subtitle: "Profesyonel Prompt Kılavuzu",
+          items: [
+            { cmd: "/ELI5", desc: "Karmaşık ve teknik her konuyu 5 yaşındaki bir çocuğa anlatır gibi en basit haline indirger. Ders çalışma PDF'lerinde kullanabilirsiniz." },
+            { cmd: "/TLDR", desc: "Sayfalarca uzunluğundaki makaleleri veya raporları birkaç satırlık net bir özete çevirir." },
+            { cmd: "/EXEC SUMMARY", desc: "Doğrudan sonuca ve eyleme odaklanan, üst düzey yöneticiler için profesyonel özetler hazırlar." },
+            { cmd: "/BRIEFLY", desc: "Yapay zekanın lafı gereksiz yere uzatmasını engeller, en kısa ve net cevabı vermeye zorlar." }
+          ]
+        },
+        {
+          id: "strateji-analiz",
+          title: "Strateji, Analiz ve Kıyaslama",
+          subtitle: "Profesyonel Prompt Kılavuzu",
+          items: [
+            { cmd: "/SWOT", desc: "Herhangi bir iş fikrinin, projenin veya şirketin güçlü, zayıf yönlerini, fırsatlarını ve tehditlerini tablo halinde çıkarır." },
+            { cmd: "/FIRST PRINCIPLES", desc: "Bir sorunu yüzeysel çözmek yerine en temel ilkelerine kadar iner ve sıfırdan mantık inşa ederek çözer." },
+            { cmd: "/COMPARE", desc: "Kararsız kaldığınız iki veya daha fazla seçeneği yan yana getirip tüm detaylarıyla kıyaslar." },
+            { cmd: "/MULTI-PERSPECTIVE", desc: "Bir olaya veya kriz durumuna sadece tek bir açıdan değil, birbirinden tamamen farklı bakış açılarından yaklaşmasını sağlar." }
+          ]
+        },
+        {
+          id: "rol-hedef-kitle",
+          title: "Rol Verme ve Hedef Kitle Odaklama",
+          subtitle: "Profesyonel Prompt Kılavuzu",
+          items: [
+            { cmd: "/ACT AS", desc: "Yapay zekanın belirli bir uzman (kıdemli avukat, deneyimli metin yazarı, agresif pazarlamacı) kimliğine bürünmesini sağlar." },
+            { cmd: "/DEV MODE", desc: "Yazılımcılar için hayat kurtarır. Gereksiz sohbetleri ve kibarlıkları atlar, doğrudan ham, teknik ve kod odaklı yanıt verir." },
+            { cmd: "/PM MODE", desc: "Proje yöneticisi şapkasını takar; süreçleri, olası riskleri, zaman çizelgesini ve kaynakları planlar." },
+            { cmd: "/AUDIENCE", desc: "Ürettiğiniz içeriğin dilini doğrudan hedef kitlenizin (örneğin melek yatırımcılar, Z kuşağı veya ev hanımları) anlayacağı frekansa uyarlar." }
+          ]
+        },
+        {
+          id: "format-cikti",
+          title: "Format ve Çıktı Düzenleme",
+          subtitle: "Profesyonel Prompt Kılavuzu",
+          items: [
+            { cmd: "/CHECKLIST", desc: "Uzun, karmaşık ve sıkıcı süreçleri hemen uygulanabilir, adım adım bir kontrol listesine dönüştürür." },
+            { cmd: "/FORMAT AS", desc: "Çıktıyı standart metin yerine tam olarak istediğiniz formatta (Tablo, XML, JSON, Markdown) almanızı zorunlu kılar." },
+            { cmd: "/SCHEMA", desc: "Karmaşık veriler için yapılandırılmış bir taslak veya veri modeli oluşturur." },
+            { cmd: "/REWRITE AS", desc: "Elinizdeki sıradan bir metni bambaşka bir tonda (örneğin daha resmi, daha esprili, daha ikna edici) yeniden yazar." }
+          ]
+        },
+        {
+          id: "derin-dusunme",
+          title: "İleri Seviye Düşünme ve Derin Algoritma",
+          subtitle: "Profesyonel Prompt Kılavuzu",
+          items: [
+            { cmd: "/STEP-BY-STEP", desc: "Çözüm sürecini adım adım mantık çerçevesinde kurgular, atlama yapmasını engeller ve hata payını sıfıra indirir." },
+            { cmd: "/DELIBERATE THINKING", desc: "Sistemin ilk saniyede aklına gelen hızlı ve yüzeysel cevabı vermesini engeller, yavaş ve derinlemesine düşünmeye zorlar." }
+          ]
+        }
+      ],
+
+      gemini: [
+        {
+          id: "urun-tanitim",
+          title: "Ürün Tanıtım Videoları",
+          subtitle: "Stüdyo ve lansman kalitesinde ürün gösterimleri",
+          items: [
+            { cmd: "/reveal", desc: "Ürünün ışıklarla sinematik şekilde ortaya çıktığı reklam" },
+            { cmd: "/teardown", desc: "Ürünün tüm parçalarının detaylı şekilde söküldüğü video" },
+            { cmd: "/explodedview", desc: "Ürünün parçalarının havada ayrılarak sergilendiği animasyon" },
+            { cmd: "/360showcase", desc: "Ürünün 360 derece döndüğü profesyonel tanıtım" },
+            { cmd: "/luxuryad", desc: "Lüks marka estetiğinde premium ürün reklamı" },
+            { cmd: "/macrodetails", desc: "Ürünün en küçük detaylarını gösteren yakın çekimler" },
+            { cmd: "/assembly", desc: "Ürünün parçalarının birleşerek tamamlandığı animasyon" },
+            { cmd: "/unboxing", desc: "Ürünün kutusundan çıktığı gerçekçi kutu açılışı" },
+            { cmd: "/productlaunch", desc: "Teknoloji markalarının lansman tarzında tanıtım" },
+            { cmd: "/floatingproduct", desc: "Ürünün havada süzülerek sergilendiği video" }
+          ]
+        },
+        {
+          id: "sinematik-kamera",
+          title: "Sinematik Kamera Hareketleri",
+          subtitle: "Profesyonel çekim açıları ve hareket efektleri",
+          items: [
+            { cmd: "/orbitshot", desc: "Kameranın ürünün etrafında döndüğü sinematik çekim" },
+            { cmd: "/dollyzoom", desc: "Arka plan perspektifinin dramatik şekilde değiştiği efekt" },
+            { cmd: "/speedramp", desc: "Hızlı ve ağır çekimin birleştiği dinamik video" },
+            { cmd: "/oneshot", desc: "Tek kesintisiz kamera hareketiyle oluşturulan video" },
+            { cmd: "/extremecloseup", desc: "Çok yakın detaydan başlayıp ürünün tamamını gösteren çekim" },
+            { cmd: "/slowmotion", desc: "Ürünün hareketlerini sinematik ağır çekimde gösteren video" },
+            { cmd: "/flythrough", desc: "Kameranın ürün parçalarının arasından geçtiği animasyon" },
+            { cmd: "/dramaticlighting", desc: "Hareketli ışıklarla ürünün ortaya çıkarıldığı video" }
+          ]
+        },
+        {
+          id: "viral-efektler",
+          title: "Viral Video Efektleri",
+          subtitle: "Dikkat çekici CGI ve görsel efekt sahneleri",
+          items: [
+            { cmd: "/morph", desc: "Bir nesnenin başka bir nesneye dönüştüğü animasyon" },
+            { cmd: "/particles", desc: "Ürünün binlerce parçacığa dağılıp tekrar birleştiği video" },
+            { cmd: "/freezeexplosion", desc: "Patlama anındaki parçaların havada donduğu sahne" },
+            { cmd: "/portaltransition", desc: "Ürünün başka bir dünyaya açılan portaldan geçtiği video" },
+            { cmd: "/liquidmetal", desc: "Ürünün sıvı metalden oluştuğu fütüristik animasyon" },
+            { cmd: "/xray", desc: "Ürünün dış yüzeyinden iç mekanizmasına geçiş" },
+            { cmd: "/timelapsebuild", desc: "Ürünün sıfırdan üretildiği hızlandırılmış video" },
+            { cmd: "/gravityshift", desc: "Nesnelerin yer çekimine meydan okuduğu sahne" },
+            { cmd: "/giantproduct", desc: "Devasa ürünün gerçek bir şehrin ortasında sergilendiği reklam" },
+            { cmd: "/tinyworld", desc: "Ürünün etrafında minyatür insanların çalıştığı animasyon" }
+          ]
+        },
+        {
+          id: "sosyal-medya-reklam",
+          title: "Sosyal Medya ve Reklam Videoları",
+          subtitle: "Reels, Shorts ve reklam kampanyaları için hazır formatlar",
+          items: [
+            { cmd: "/viralhook", desc: "İlk saniyede dikkat çeken güçlü görsel açılış" },
+            { cmd: "/commercial", desc: "Ürün için profesyonel reklam filmi" },
+            { cmd: "/beforeafter", desc: "Öncesi ve sonrası arasında etkileyici dönüşüm" },
+            { cmd: "/cinematicloop", desc: "Başlangıcı ve sonu birleşen sonsuz döngü videosu" },
+            { cmd: "/ugcvideo", desc: "Gerçek kullanıcı tarafından çekilmiş hissi veren ürün videosu" },
+            { cmd: "/lifestylead", desc: "Ürünün günlük yaşamda kullanıldığı reklam" },
+            { cmd: "/producttransition", desc: "Farklı ürün açıları arasında yaratıcı geçişler" },
+            { cmd: "/brandstory", desc: "Ürünün hikâyesini sinematik sahnelerle anlatan video" }
+          ]
+        },
+        {
+          id: "fotograftan-videoya",
+          title: "Fotoğraftan Videoya Dönüştürme",
+          subtitle: "Durağan görselleri doğal hareketlerle canlandırma",
+          items: [
+            { cmd: "/phototolive", desc: "Durağan fotoğrafı doğal hareketlerle canlandırır" },
+            { cmd: "/portraitmotion", desc: "Portre fotoğrafına gerçekçi yüz ve baş hareketleri ekler" },
+            { cmd: "/environmentalive", desc: "Fotoğraftaki rüzgâr, bulut ve çevre unsurlarını hareketlendirir" },
+            { cmd: "/cinematicportrait", desc: "Portreyi sinematik kamera hareketleriyle canlandırır" },
+            { cmd: "/daytonight", desc: "Gündüz fotoğrafını geceye dönüştüren geçiş videosu" },
+            { cmd: "/weatherchange", desc: "Aynı sahnede güneş, yağmur ve kar geçişleri oluşturur" },
+            { cmd: "/oldphotolive", desc: "Eski fotoğrafları doğal hareketlerle canlandırır" },
+            { cmd: "/aerialreveal", desc: "Fotoğraftaki sahneden uzaklaşan havadan çekim etkisi oluşturur" }
+          ]
+        }
+      ]
+    };
+
+    // =========================================================================
+    // UYGULAMA MANTIĞI
+    // =========================================================================
+    const state = {
+      platform: "chatgpt",
+      category: "all",
+      query: "",
+      onlyFavs: false,
+      favs: JSON.parse(localStorage.getItem("ai_cmd_favs_v1") || "[]"),
+      builder: []
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const normalizeTR = (str) =>
+      str.toLocaleLowerCase("tr-TR")
+         .normalize("NFD")
+         .replace(/[\u0300-\u036f]/g, "");
+
+    function showToast(msg) {
+      const t = $("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 1900);
+    }
+
+    async function copyText(text, successMsg = "Kopyalandı!") {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+    }
+
+    function countPlatform(platform) {
+      return DATA[platform].reduce((sum, cat) => sum + cat.items.length, 0);
+    }
+
+    function updateCounts() {
+      const cGpt = countPlatform("chatgpt");
+      const cGem = countPlatform("gemini");
+      $("countChatgpt").textContent = cGpt;
+      $("countGemini").textContent = cGem;
+      $("totalAllCount").textContent = cGpt + cGem;
+      $("favCount").textContent = state.favs.length;
+    }
+
+    function renderChips() {
+      const cats = DATA[state.platform];
+      const container = $("categoryChips");
+      const totalInPlatform = countPlatform(state.platform);
+      let html = `<button class="chip ${state.category === "all" ? "active" : ""}" data-cat="all">Tümü (${totalInPlatform})</button>`;
+      cats.forEach((cat) => {
+        html += `<button class="chip ${state.category === cat.id ? "active" : ""}" data-cat="${cat.id}">${cat.title} (${cat.items.length})</button>`;
+      });
+      container.innerHTML = html;
+
+      container.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.category = btn.dataset.cat;
+          renderChips();
+          renderCommands();
+        });
+      });
+    }
+
+    function renderCommands() {
+      const container = $("commandsContainer");
+      const cats = DATA[state.platform];
+      const q = normalizeTR(state.query.trim());
+      let shownCount = 0;
+      let html = "";
+
+      cats.forEach((cat) => {
+        if (state.category !== "all" && state.category !== cat.id) return;
+
+        const filtered = cat.items.filter((item) => {
+          if (state.onlyFavs && !state.favs.includes(item.cmd)) return false;
+          if (!q) return true;
+          return (
+            normalizeTR(item.cmd).includes(q) ||
+            normalizeTR(item.desc).includes(q) ||
+            normalizeTR(cat.title).includes(q)
+          );
+        });
+
+        if (!filtered.length) return;
+        shownCount += filtered.length;
+
+        html += `
+          <div class="category-group">
+            <div class="category-header">
+              <div class="category-title">${cat.title}</div>
+              <div class="category-subtitle">${cat.subtitle} • ${filtered.length} komut</div>
+            </div>
+            <div class="grid">
+              ${filtered.map((item) => {
+                const isFav = state.favs.includes(item.cmd);
+                const inBuilder = state.builder.includes(item.cmd);
+                const safeCmd = item.cmd.replace(/"/g, "&quot;");
+                return `
+                  <article class="card">
+                    <div class="card-top">
+                      <span class="cmd-pill" data-copy="${safeCmd}" title="Kopyalamak için tıkla">${item.cmd}</span>
+                      <button class="fav-btn ${isFav ? "is-fav" : ""}" data-fav="${safeCmd}" aria-label="Favorilere ekle">
+                        ${isFav ? "★" : "☆"}
+                      </button>
+                    </div>
+                    <p class="card-desc">${item.desc}</p>
+                    <div class="card-actions">
+                      <button class="card-btn" data-copy="${safeCmd}">📋 Kopyala</button>
+                      <button class="card-btn ${inBuilder ? "in-builder" : ""}" data-build="${safeCmd}">
+                        ${inBuilder ? "✓ Eklendi" : "+ Birleştir"}
+                      </button>
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `;
+      });
+
+      if (!shownCount) {
+        html = `
+          <div class="empty-state">
+            <p style="font-size:1.05rem;font-weight:700;margin-bottom:6px;">Sonuç bulunamadı</p>
+            <p style="font-size:0.86rem;">Arama terimini değiştirmeyi, favori filtresini kapatmayı veya diğer sekmeye geçmeyi deneyebilirsin.</p>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+      const platformLabel = state.platform === "chatgpt" ? "ChatGPT & Genel" : "Gemini & Google Flow";
+      $("resultSummary").textContent = `${platformLabel}: ${shownCount} komut listeleniyor`;
+    }
+
+    function renderBuilder() {
+      const dock = $("builderDock");
+      const tags = $("builderTags");
+      if (!state.builder.length) {
+        dock.classList.remove("open");
+        return;
+      }
+      dock.classList.add("open");
+      tags.innerHTML = state.builder.map((cmd) => `
+        <span class="builder-tag">
+          ${cmd}
+          <button data-remove-build="${cmd.replace(/"/g, "&quot;")}" aria-label="Kaldır">×</button>
+        </span>
+      `).join("");
+    }
+
+    function toggleFav(cmd) {
+      const idx = state.favs.indexOf(cmd);
+      if (idx > -1) {
+        state.favs.splice(idx, 1);
+        showToast("Favorilerden çıkarıldı");
+      } else {
+        state.favs.push(cmd);
+        showToast("Favorilere eklendi ★");
+      }
+      localStorage.setItem("ai_cmd_favs_v1", JSON.stringify(state.favs));
+      updateCounts();
+      renderCommands();
+    }
+
+    function toggleBuilder(cmd) {
+      const idx = state.builder.indexOf(cmd);
+      if (idx > -1) state.builder.splice(idx, 1);
+      else state.builder.push(cmd);
+      renderBuilder();
+      renderCommands();
+    }
+
+    // Event Delegation for Cards
+    $("commandsContainer").addEventListener("click", (e) => {
+      const copyEl = e.target.closest("[data-copy]");
+      if (copyEl) {
+        const cmd = copyEl.dataset.copy;
+        copyText(cmd, `${cmd} kopyalandı!`);
+        if (copyEl.classList.contains("card-btn")) {
+          const orig = copyEl.textContent;
+          copyEl.classList.add("copied");
+          copyEl.textContent = "✓ Kopyalandı";
+          setTimeout(() => {
+            copyEl.classList.remove("copied");
+            copyEl.textContent = orig;
+          }, 1200);
+        }
+        return;
+      }
+
+      const favEl = e.target.closest("[data-fav]");
+      if (favEl) {
+        toggleFav(favEl.dataset.fav);
+        return;
+      }
+
+      const buildEl = e.target.closest("[data-build]");
+      if (buildEl) {
+        toggleBuilder(buildEl.dataset.build);
+      }
+    });
+
+    // Builder Events
+    $("builderTags").addEventListener("click", (e) => {
+      const rm = e.target.closest("[data-remove-build]");
+      if (rm) toggleBuilder(rm.dataset.removeBuild);
+    });
+
+    $("clearBuilderBtn").addEventListener("click", () => {
+      state.builder = [];
+      $("builderTopic").value = "";
+      renderBuilder();
+      renderCommands();
+    });
+
+    $("copyBuilderBtn").addEventListener("click", () => {
+      const topic = $("builderTopic").value.trim();
+      const combined = state.builder.join(" + ") + (topic ? `\n\nKonu: ${topic}` : "");
+      copyText(combined, "Birleştirilmiş komut kopyalandı!");
+    });
+
+    // Platform Switch
+    document.querySelectorAll(".platform-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.target;
+        if (state.platform === target) return;
+        state.platform = target;
+        state.category = "all";
+        document.body.dataset.platform = target;
+
+        document.querySelectorAll(".platform-tab").forEach((t) => {
+          const isAct = t.dataset.target === target;
+          t.classList.toggle("active", isAct);
+          t.setAttribute("aria-selected", isAct);
+        });
+
+        $("geminiGuide").classList.toggle("visible", target === "gemini");
+        renderChips();
+        renderCommands();
+      });
+    });
+
+    // Search
+    $("searchInput").addEventListener("input", (e) => {
+      state.query = e.target.value;
+      $("clearSearch").classList.toggle("show", state.query.length > 0);
+      renderCommands();
+    });
+
+    $("clearSearch").addEventListener("click", () => {
+      state.query = "";
+      $("searchInput").value = "";
+      $("clearSearch").classList.remove("show");
+      renderCommands();
+    });
+
+    // Favorites Filter
+    $("favFilterBtn").addEventListener("click", () => {
+      state.onlyFavs = !state.onlyFavs;
+      $("favFilterBtn").classList.toggle("active", state.onlyFavs);
+      renderCommands();
+    });
+
+    // Copy Page Link
+    $("copyLinkBtn").addEventListener("click", () => {
+      const url = window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://hgursees.github.io/ai-komut-rehberi/";
+      copyText(url, "Site linki kopyalandı!");
+    });
+
+    // Theme Switch
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      $("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("ai_cmd_theme_v1", theme);
+    }
+
+    $("themeBtn").addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    // Init
+    applyTheme(localStorage.getItem("ai_cmd_theme_v1") || "dark");
+    updateCounts();
+    renderChips();
+    renderCommands();
+  </script>
+</body>
+</html>
